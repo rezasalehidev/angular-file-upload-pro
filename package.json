@@ -1,0 +1,80 @@
+{
+  "name": "angular-file-upload-pro",
+  "version": "0.1.0",
+  "description": "Zero-dependency, Signal-first, Zoneless & SSR-safe Angular File Upload library — Drag & Drop, Multiple & Chunked Upload, Pause/Resume with Checkpoints, Live Progress/Speed/ETA, Image Preview, Validation, Queue Management, and Deep UI Customization.",
+  "keywords": [
+    "angular",
+    "file-upload",
+    "uploader",
+    "drag-and-drop",
+    "chunked-upload",
+    "resumable-upload",
+    "upload-queue",
+    "image-preview",
+    "file-validation",
+    "progress",
+    "ngx",
+    "signals",
+    "zoneless",
+    "ssr",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "rezasalehidev <rezasalehidev@gmail.com>",
+  "homepage": "https://github.com/rezasalehidev/angular-file-upload-pro#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rezasalehidev/angular-file-upload-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rezasalehidev/angular-file-upload-pro/issues"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts/emit-ivy-partial.mjs",
+    "dev": "tsup --watch",
+    "typecheck": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "pnpm run clean && pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=17.2.0",
+    "@angular/core": ">=17.2.0"
+  },
+  "devDependencies": {
+    "@angular/common": "^19.1.0",
+    "@angular/compiler": "^19.1.0",
+    "@angular/core": "^19.1.0",
+    "@angular/platform-browser": "^19.1.0",
+    "@types/node": "^22.10.0",
+    "rxjs": "^7.8.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "zone.js": "^0.15.0"
+  }
+}
